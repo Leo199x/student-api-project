@@ -1,0 +1,25 @@
+Python
+
+pycache/
+*.pyc
+*.pyo
+*.pyd
+
+Lambda packages
+
+*.zip
+
+OS
+
+.DS_Store
+Thumbs.db
+
+IDE
+
+.vscode/
+.idea/
+
+Node (if using any frontend tooling)
+
+node_modules/
+dist/

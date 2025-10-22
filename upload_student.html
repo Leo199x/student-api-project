@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Upload Student</title>
+</head>
+<body>
+  <h2>Upload Student</h2>
+  <form id="uploadForm">
+    <label>Student ID: <input type="text" id="studentId" required></label><br>
+    <label>Name: <input type="text" id="studentName" required></label><br>
+    <label>Address: <input type="text" id="studentAddress" required></label><br>
+    <label>Email: <input type="email" id="studentEmail" required></label><br>
+    <label>Phone: <input type="text" id="studentPhone" required></label><br>
+    <label>Photo: <input type="file" id="studentPhoto" accept="image/*" required></label><br>
+    <button type="submit">Upload</button>
+  </form>
+
+  <p id="result"></p>
+
+  <script>
+    const API_BASE = "https://beo4isk6m0.execute-api.us-east-1.amazonaws.com/deve";
+
+    document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const studentId = document.getElementById('studentId').value;
+      const studentName = document.getElementById('studentName').value;
+      const studentAddress = document.getElementById('studentAddress').value;
+      const studentEmail = document.getElementById('studentEmail').value;
+      const studentPhone = document.getElementById('studentPhone').value;
+      const photoFile = document.getElementById('studentPhoto').files[0];
+
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const photoBase64 = reader.result.split(',')[1]; // remove data:image prefix
+
+        const response = await fetch(`${API_BASE}/students`, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            StudentID: studentId,
+            Name: studentName,
+            Address: studentAddress,
+            Email: studentEmail,
+            Phone: studentPhone,
+            PhotoFilename: `${studentId}.jpg`,
+            PhotoBase64: photoBase64
+          })
+        });
+
+        const data = await response.json();
+        document.getElementById('result').innerText = JSON.stringify(data);
+      };
+
+      reader.readAsDataURL(photoFile);
+    });
+  </script>
+</body>
+</html>

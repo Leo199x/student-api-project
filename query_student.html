@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Query Student</title>
+</head>
+<body>
+  <h2>Query Student</h2>
+  <form id="queryForm">
+    <label>Student ID: <input type="text" id="studentId" required></label>
+    <button type="submit">Fetch</button>
+  </form>
+
+  <div id="studentInfo">
+    <p id="name"></p>
+    <p id="email"></p>
+    <p id="address"></p>
+    <p id="phone"></p>
+    <img id="photo" src="" alt="Student Photo" width="150">
+  </div>
+
+  <script>
+    const API_BASE = "https://beo4isk6m0.execute-api.us-east-1.amazonaws.com/deve";
+
+    document.getElementById('queryForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const studentId = document.getElementById('studentId').value;
+
+      const response = await fetch(`${API_BASE}/students/${studentId}`);
+      const data = await response.json();
+
+      if (data.message) {
+        alert(data.message);
+        return;
+      }
+
+      document.getElementById('name').innerText = `Name: ${data.Name}`;
+      document.getElementById('email').innerText = `Email: ${data.Email}`;
+      document.getElementById('address').innerText = `Address: ${data.Address}`;
+      document.getElementById('phone').innerText = `Phone: ${data.Phone}`;
+      document.getElementById('photo').src = 'data:image/jpeg;base64,' + data.PhotoBase64;
+    });
+  </script>
+</body>
+</html>
